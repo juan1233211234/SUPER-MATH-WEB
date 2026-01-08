@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Super Maths Web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+body{margin:0;background:#1f2a35;color:white;font-family:Arial, sans-serif;}
+#layout{display:flex;}
+#menu{width:260px;background:#2d3e50;padding:15px;}
+#menu h2{color:#ffd369;text-align:center;}
+#buscador{width:100%;padding:8px;border-radius:5px;border:none;margin-bottom:10px;}
+.tema{width:100%;margin:4px 0;padding:8px;background:#394a63;color:white;border:none;border-radius:5px;cursor:pointer;}
+.tema:hover{background:#ffd369;color:black;}
+#contenido{flex:1;padding:20px;}
+.seccion{background:#394a63;padding:20px;border-radius:8px;margin-bottom:20px;}
+.ejercicios{background:#2d3e50;padding:15px;border-radius:8px;margin-top:15px;}
+.ejercicios label,.ejercicios input,.ejercicios button{margin:5px 0;}
+.boton{background:#ffd369;border:none;padding:8px 14px;border-radius:5px;cursor:pointer;font-weight:bold;}
+.boton:hover{background:#f4c64b;}
+#noticias{width:320px;background:#2d3e50;padding:15px;}
+#noticias h2{color:#6ce26c;}
+.noticia{background:#394a63;padding:10px;border-radius:6px;margin-bottom:10px;cursor:pointer;}
+.resumen{display:none;font-size:14px;margin-top:8px;}
+.resumen a{color:#ffd369;text-decoration:none;}
+canvas{background:#1f2a35;border:1px solid #ccc;}
+@media (max-width: 900px){
+  #layout{flex-direction:column;}
+  #menu,#noticias{width:100%;}
+  .tema{font-size:16px;padding:12px;}
+}
+</style>
+</head>
+<body>
+<div id="layout">
+
+<!-- MENÚ -->
+<div id="menu">
+<h2>Temas</h2>
+<input id="buscador" placeholder="Buscar tema..." onkeyup="filtrar()">
+<button class="tema" onclick="mostrar('inicio')">Inicio</button>
+<button class="tema" onclick="mostrar('aritmetica')">Aritmética</button>
+<button class="tema" onclick="mostrar('suma')">Suma</button>
+<button class="tema" onclick="mostrar('resta')">Resta</button>
+<button class="tema" onclick="mostrar('multiplicacion')">Multiplicación</button>
+<button class="tema" onclick="mostrar('division')">División</button>
+<button class="tema" onclick="mostrar('fracciones')">Fracciones</button>
+<button class="tema" onclick="mostrar('potencias')">Potencias y raíces</button>
+<button class="tema" onclick="mostrar('ecuaciones')">Ecuaciones</button>
+<button class="tema" onclick="mostrar('verificacion')">Verificación</button>
+<button class="tema" onclick="mostrar('distributiva')">Propiedad distributiva</button>
+<button class="tema" onclick="mostrar('combinadas')">Ecuaciones combinadas</button>
+<button class="tema" onclick="mostrar('dosincognitas')">Sistemas 2 incógnitas</button>
+<button class="tema" onclick="mostrar('binomios')">Binomios</button>
+<button class="tema" onclick="mostrar('polinomios')">Polinomios</button>
+<button class="tema" onclick="mostrar('factorizacion')">Factorización</button>
+<button class="tema" onclick="mostrar('geometria')">Geometría</button>
+<button class="tema" onclick="mostrar('plano')">Plano cartesiano</button>
+<button class="tema" onclick="mostrar('sucesiones')">Sucesiones</button>
+<button class="tema" onclick="mostrar('calculo')">Cálculo básico</button>
+<button class="tema" onclick="mostrar('probabilidad')">Probabilidad y Estadística</button>
+<button class="tema" onclick="mostrar('calculadora')">Calculadora</button>
+<button class="tema" onclick="mostrar('ejerciciosGenerales')">Ejercicios generales</button>
+</div>
+
+<div id="contenido">
+<!-- INICIO -->
+<div id="inicio" class="seccion">
+<h2>Inicio </h2>
+<p><b>“Si quieres encontrar los secretos del universo, piensa en términos de energía, frecuencia y vibración.” – Nikola Tesla</b></p>
+<p><b>Opinión de científicos sobre las matemáticas:</b></p>
+<ul>
+<li>"Las matemáticas son la poesía de las ideas lógicas." – Albert Einstein</li>
+<li>"Dios no juega a los dados." – Albert Einstein</li>
+<li>"Las matemáticas son el alfabeto con el que Dios ha escrito el universo." – Galileo Galilei</li>
+<li>"El estudio de las matemáticas es indispensable para formar un pensamiento riguroso." – Isaac Newton</li>
+</ul>
+<p>Usa el buscador o el menú de la izquierda para explorar los temas y practicar.</p>
+</div>
+<div id="aritmetica" class="seccion" style="display:none">
+<h2>Aritmética </h2>
+<p>La aritmética estudia cómo trabajar con números y hacer operaciones básicas que usamos todos los días: <b>suma, resta, multiplicación y división</b>.</p>
+<p>Estas operaciones tienen reglas muy importantes que nos ayudan a calcular de forma rápida y correcta. Vamos a verlas paso a paso, con ejemplos muy fáciles de entender.</p>
+
+<h3>Reglas generales de las operaciones:</h3>
+<ul>
+<li><b>Conmutativa:</b> El orden de los números no cambia el resultado.  
+Ejemplo: 2 + 3 = 3 + 2 → ambos son 5. Lo mismo aplica para la multiplicación: 4 × 5 = 5 × 4 = 20.</li>
+
+<li><b>Asociativa:</b> Al agrupar los números de diferente manera, el resultado no cambia.  
+Ejemplo suma: (1 + 2) + 3 = 1 + (2 + 3) = 6  
+Ejemplo multiplicación: (2 × 3) × 4 = 2 × (3 × 4) = 24</li>
+
+<li><b>Elemento neutro:</b> Es el número que no cambia el resultado.  
+Suma: 0 → 5 + 0 = 5  
+Multiplicación: 1 → 7 × 1 = 7</li>
+
+<li><b>Distributiva:</b> Multiplicar una suma es lo mismo que multiplicar cada número y luego sumar.  
+Ejemplo: 2 × (3 + 5) = 2×3 + 2×5 = 6 + 10 = 16</li>
+</ul>
+
+<p>Con estas reglas podemos entender mucho mejor todas las operaciones que vienen a continuación.</p>
+</div>
+
+<!-- SUMA ampliada -->
+<div id="suma" class="seccion" style="display:none">
+<h3>Suma ➕</h3>
+<p>La suma consiste en juntar cantidades. Cada número que sumamos se llama <b>sumando</b> y el resultado <b>suma</b>.</p>
+
+<h4>Reglas de la suma:</h4>
+<ul>
+<li><b>Conmutativa:</b> 2 + 3 = 3 + 2</li>
+<li><b>Asociativa:</b> (1 + 2) + 3 = 1 + (2 + 3)</li>
+<li><b>Elemento neutro:</b> 0 → 5 + 0 = 5</li>
+</ul>
+
+<p><b>Ejemplo fácil:</b> 2 manzanas 🍎 + 3 manzanas 🍏 = 5 manzanas 🍎🍎🍏🍏🍏</p>
+<p>Paso a paso:</p>
+<ul>
+<li>Sumando: 2 + 3</li>
+<li>Juntamos todas las manzanas.</li>
+<li>Contamos todas: 1,2,3,4,5</li>
+<li>Resultado: 5 manzanas</li>
+</ul>
+</div>
+
+<!-- RESTA ampliada -->
+<div id="resta" class="seccion" style="display:none">
+<h3>Resta ➖</h3>
+<p>La resta indica cuánto sobra o falta. Se escribe <b>minuendo - sustraendo = diferencia</b>.</p>
+
+<h4>Reglas de la resta:</h4>
+<ul>
+<li>No es conmutativa: 5 - 2 ≠ 2 - 5</li>
+<li>No es asociativa: (10 - 5) - 2 ≠ 10 - (5 - 2)</li>
+<li>Elemento neutro: restar 0 no cambia el número → 7 - 0 = 7</li>
+</ul>
+
+<p><b>Ejemplo fácil:</b> 5 galletas 🍪🍪🍪🍪🍪 - 2 galletas 🍪🍪 = 3 galletas 🍪🍪🍪</p>
+<p>Paso a paso:</p>
+<ul>
+<li>Restamos: 5 - 2</li>
+<li>Quitamos las galletas comidas</li>
+<li>Contamos las que quedan: 3</li>
+</ul>
+</div>
+
+<!-- MULTIPLICACIÓN ampliada -->
+<div id="multiplicacion" class="seccion" style="display:none">
+<h3>Multiplicación ✖️</h3>
+<p>Multiplicar es sumar un número varias veces. Cada número es <b>factor</b> y el resultado <b>producto</b>.</p>
+
+<h4>Reglas de la multiplicación:</h4>
+<ul>
+<li>Conmutativa: 3 × 4 = 4 × 3</li>
+<li>Asociativa: (2 × 3) × 4 = 2 × (3 × 4)</li>
+<li>Elemento neutro: 1 → 7 × 1 = 7</li>
+<li>Elemento absorbente: 0 → 9 × 0 = 0</li>
+<li>Distributiva sobre la suma: 2 × (3 + 5) = 2×3 + 2×5 = 16</li>
+</ul>
+
+<p><b>Ejemplo:</b> 3 cajas 📦 con 4 juguetes 🧸 cada una → 3 × 4 = 12 juguetes 🧸🧸🧸🧸🧸🧸🧸🧸🧸🧸🧸🧸</p>
+</div>
+
+<!-- DIVISIÓN ampliada -->
+<div id="division" class="seccion" style="display:none">
+<h3>División ➗</h3>
+<p>Dividir es repartir en partes iguales. Se escribe <b>dividendo ÷ divisor = cociente</b>.</p>
+
+<h4>Reglas de la división:</h4>
+<ul>
+<li>No es conmutativa: 12 ÷ 3 ≠ 3 ÷ 12</li>
+<li>No es asociativa: (20 ÷ 5) ÷ 2 ≠ 20 ÷ (5 ÷ 2)</li>
+<li>División por 1: no cambia el número → 7 ÷ 1 = 7</li>
+<li>División por sí mismo: cualquier número ÷ sí mismo = 1 → 5 ÷ 5 = 1</li>
+<li>División por 0: no está definida → 5 ÷ 0 ❌</li>
+</ul>
+
+<p><b>Ejemplo:</b> 12 caramelos 🍬 ÷ 3 amigos 👦👧👦 → cada uno recibe 4 🍬</p>
+</div>
+<!-- FRACCIONES ampliadas -->
+<div id="fracciones" class="seccion" style="display:none">
+<h2>Fracciones </h2>
+<p>Una fracción representa una parte de un todo. Se escribe <b>numerador/denominador</b>, donde:</p>
+<ul>
+<li><b>Numerador:</b> lo que tomamos</li>
+<li><b>Denominador:</b> el total de partes</li>
+</ul>
+
+<p><b>Ejemplo fácil:</b> 1/4 de una pizza  → cortamos la pizza en 4 partes y tomamos 1.</p>
+<p>Decimal: 1 ÷ 4 = 0,25</p>
+
+<h4>Operaciones con fracciones:</h4>
+<ul>
+<li>Suma: mismo denominador → 1/4 + 2/4 = 3/4</li>
+<li>Resta: 3/4 - 1/4 = 2/4 = 1/2</li>
+<li>Multiplicación: multiplicamos numeradores y denominadores → 2/3 × 3/4 = 6/12 = 1/2</li>
+<li>División: multiplicamos por el inverso → 2/3 ÷ 3/4 = 2/3 × 4/3 = 8/9</li>
+</ul>
+</div>
+
+<!-- POTENCIAS Y RAÍCES ampliadas -->
+<div id="potencias" class="seccion" style="display:none">
+<h2>Potencias y raíces</h2>
+<p>Una <b>potencia</b> significa multiplicar un número varias veces: <b>aⁿ = a × a × ... × a (n veces)</b>.</p>
+<p>Una <b>raíz</b> es el número que multiplicado por sí mismo da el resultado: <b>√a = b → b² = a</b></p>
+
+<h4>Ejemplos:</h4>
+<ul>
+<li>Potencia: 3² = 3×3 = 9</li>
+<li>Potencia: 2³ = 2×2×2 = 8</li>
+<li>Raíz: √16 = 4 porque 4×4 = 16</li>
+<li>Raíz cúbica: ³√27 = 3 porque 3×3×3 = 27</li>
+</ul>
+
+<h4>Reglas importantes:</h4>
+<ul>
+<li>a⁰ = 1 (cualquier número a diferente de 0 elevado a 0 = 1)</li>
+<li>a¹ = a</li>
+<li>aᵐ × aⁿ = aᵐ⁺ⁿ</li>
+<li>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</li>
+<li>(a×b)ⁿ = aⁿ × bⁿ</li>
+<li>(a/b)ⁿ = aⁿ / bⁿ</li>
+</ul>
+</div>
+
+<!-- ECUACIONES ampliadas -->
+<div id="ecuaciones" class="seccion" style="display:none">
+<h2>Ecuaciones </h2>
+<p>Una ecuación es una igualdad con números y una incógnita (x, y…). Resolver significa encontrar el número que hace verdadera la igualdad.</p>
+
+<h4>Ejemplo básico:</h4>
+<p>x + 3 = 7 → x = 7 - 3 = 4</p>
+
+<h4>Pasos para resolver:</h4>
+<ul>
+<li>Identificar la incógnita</li>
+<li>Despejarla usando operaciones inversas (suma ↔ resta, multiplicación ↔ división)</li>
+<li>Verificar el resultado</li>
+</ul>
+
+<h4>Reglas útiles:</h4>
+<ul>
+<li>Puedes sumar/restar el mismo número en ambos lados</li>
+<li>Puedes multiplicar/dividir ambos lados por el mismo número (distinto de 0)</li>
+<li>La igualdad siempre debe mantenerse</li>
+</ul>
+</div>
+
+<!-- VERIFICACIÓN -->
+<div id="verificacion" class="seccion" style="display:none">
+<h2>Verificación ✅</h2>
+<p>Después de encontrar la incógnita, reemplazamos su valor en la ecuación original para ver si es correcto.</p>
+
+<h4>Ejemplo:</h4>
+<p>Ecuación: x + 3 = 7 → x = 4</p>
+<p>Verificación: 4 + 3 = 7 → correcto ✅</p>
+</div>
+
+<!-- PROPIEDAD DISTRIBUTIVA ampliada -->
+<div id="distributiva" class="seccion" style="display:none">
+<h2>Propiedad distributiva</h2>
+<p>Multiplicar un número por una suma o resta: <b>a(b + c) = ab + ac</b> y <b>a(b - c) = ab - ac</b></p>
+
+<h4>Ejemplos:</h4>
+<ul>
+<li>2(3 + 5) = 2×3 + 2×5 = 6 + 10 = 16</li>
+<li>3(7 - 4) = 3×7 - 3×4 = 21 - 12 = 9</li>
+</ul>
+
+<p>Esta propiedad también se usa para factorizar o simplificar expresiones.</p>
+</div>
+
+<!-- ECUACIONES COMBINADAS -->
+<div id="combinadas" class="seccion" style="display:none">
+<h2>Ecuaciones combinadas 🔗</h2>
+<p>Estas ecuaciones combinan varias operaciones: suma, resta, multiplicación, división y distributiva.</p>
+
+<h4>Ejemplo paso a paso:</h4>
+<p>Ecuación: 2(x + 3) - 4 = 10</p>
+<ul>
+<li>Distribuimos: 2x + 6 - 4 = 10</li>
+<li>Simplificamos: 2x + 2 = 10</li>
+<li>Restamos 2 de ambos lados: 2x = 8</li>
+<li>Dividimos entre 2: x = 4</li>
+</ul>
+
+<h4>Regla general:</h4>
+<ul>
+<li>Primero resolvemos paréntesis y distributiva</li>
+<li>Luego sumas/restas y finalmente multiplicación/división</li>
+<li>Siempre verificamos al final</li>
+</ul>
+</div>
+<!-- SISTEMAS DE DOS INCÓGNITAS -->
+<div id="dosincognitas" class="seccion" style="display:none">
+<h2>Sistemas de dos incógnitas 🔢</h2>
+<p>Un sistema de ecuaciones tiene dos ecuaciones con dos incógnitas (x y y). Resolver significa encontrar valores que cumplan ambas ecuaciones al mismo tiempo.</p>
+
+<h4>Ejemplo:</h4>
+<p>Ecuaciones:</p>
+<ul>
+<li>x + y = 5</li>
+<li>x - y = 1</li>
+</ul>
+
+<h4>Pasos para resolver:</h4>
+<ol>
+<li>Suma o resta ecuaciones para eliminar una incógnita:</li>
+<p>(x + y) + (x - y) = 5 + 1 → 2x = 6 → x = 3</p>
+<li>Reemplazamos x en una ecuación para hallar y: 3 + y = 5 → y = 2</li>
+</ol>
+
+<p>Solución: x = 3, y = 2 ✅</p>
+</div>
+
+<!-- BINOMIOS -->
+<div id="binomios" class="seccion" style="display:none">
+<h2>Binomios (a + b)² </h2>
+<p>Un binomio al cuadrado: <b>(a + b)² = a² + 2ab + b²</b></p>
+
+<h4>Ejemplo:</h4>
+<p>(3 + 2)² = 3² + 2×3×2 + 2² = 9 + 12 + 4 = 25</p>
+
+<h4>Regla general:</h4>
+<ul>
+<li>(a - b)² = a² - 2ab + b²</li>
+<li>(a + b)(a - b) = a² - b²</li>
+</ul>
+</div>
+
+<!-- POLINOMIOS -->
+<div id="polinomios" class="seccion" style="display:none">
+<h2>Polinomios </h2>
+<p>Un polinomio es una expresión algebraica con varios términos llamados <b>monomios</b>.</p>
+
+<h4>Ejemplo:</h4>
+<p>2x² + 3x + 5</p>
+
+<h4>Operaciones básicas:</h4>
+<ul>
+<li>Suma: sumamos términos semejantes → (2x² + 3x) + (x² + 5) = 3x² + 3x + 5</li>
+<li>Resta: restamos términos semejantes → (3x² + x) - (x² + 2) = 2x² + x - 2</li>
+<li>Multiplicación: multiplicamos cada término → (x + 2)(x + 3) = x² + 5x + 6</li>
+</ul>
+</div>
+
+<!-- FACTORIZACIÓN -->
+<div id="factorizacion" class="seccion" style="display:none">
+<h2>Factorización ✂️</h2>
+<p>Factorizar significa descomponer un polinomio en multiplicaciones de polinomios más simples.</p>
+
+<h4>Ejemplos:</h4>
+<ul>
+<li>x² - 5x + 6 = (x - 2)(x - 3)</li>
+<li>2x² + 4x = 2x(x + 2)</li>
+<li>a² - b² = (a + b)(a - b)</li>
+</ul>
+
+<h4>Pasos para factorizar:</h4>
+<ol>
+<li>Buscar factor común</li>
+<li>Aplicar diferencias de cuadrados o trinomios cuadrados perfectos</li>
+<li>Verificar multiplicando los factores obtenidos</li>
+</ol>
+</div>
+
+<!-- GEOMETRÍA -->
+<div id="geometria" class="seccion" style="display:none">
+<h2>Geometría </h2>
+<p>La geometría estudia figuras, formas y espacios.</p>
+
+<h4>Triángulos:</h4>
+<ul>
+<li><b>Equilátero:</b> 3 lados iguales → ángulos 60°</li>
+<li><b>Isósceles:</b> 2 lados iguales → ángulos opuestos iguales</li>
+<li><b>Rectángulo:</b> un ángulo 90°, lados catetos e hipotenusa</li>
+</ul>
+
+<h4>Teorema de Pitágoras:</h4>
+<p>En triángulos rectángulos: a² + b² = c²</p>
+
+<h4>Otros elementos:</h4>
+<ul>
+<li>Perímetro: suma de los lados</li>
+<li>Área: superficie interna de la figura</li>
+<li>Circunferencia: 2πr para círculos</li>
+</ul>
+</div>
+
+<!-- PLANO CARTESIANO -->
+<div id="plano" class="seccion" style="display:none">
+<h2>Plano cartesiano </h2>
+<p>Usa los controles para cambiar pendiente y corte y ver la gráfica.</p>
+<label>Pendiente (m): <input type="range" id="m" min="-5" max="5" step="0.1" value="1"></label><br>
+<label>Ordenada (b): <input type="range" id="b" min="-5" max="5" step="0.1" value="0"></label>
+<canvas id="canvas" width="500" height="500"></canvas>
+</div>
+
+<!-- SUCESIONES -->
+<div id="sucesiones" class="seccion" style="display:none">
+<h2>Sucesiones </h2>
+<p>Lista de números ordenados donde cada número tiene un índice.</p>
+
+<h4>Tipos:</h4>
+<ul>
+<li><b>Aritmética:</b> se suma una cantidad fija → 1,3,5,7... (+2)</li>
+<li><b>Geométrica:</b> se multiplica por una cantidad fija → 2,4,8,16... (×2)</li>
+</ul>
+
+<h4>Ejemplo práctico:</h4>
+<p>Si la sucesión aritmética empieza en 5 y sumamos 3 cada vez → 5,8,11,14,...</p>
+<p>Si la sucesión geométrica empieza en 2 y multiplicamos por 3 cada vez → 2,6,18,54,...</p>
+</div>
+
+</div>
+
+<!-- NOTICIAS -->
+<div id="noticias">
+<h2>Novedades matemáticas</h2>
+<div class="noticia" onclick="toggleResumen(0)">
+<b>El Teorema de Pitágoras hoy</b>
+<div class="resumen">
+Se sigue usando en ingeniería, física y gráficos 3D.<br>
+<a href="https://www.quantamagazine.org" target="_blank">Saber más</a>
+</div>
+</div>
+<div class="noticia" onclick="toggleResumen(1)">
+<b>Inteligencia artificial y matemáticas</b>
+<div class="resumen">
+Las IA ayudan a explorar conjeturas, no a reemplazar el razonamiento.<br>
+<a href="https://www.sciencedaily.com/news/mathematics/" target="_blank">Saber más</a>
+</div>
+</div>
+<div class="noticia" onclick="toggleResumen(2)">
+<b>El plano cartesiano en la ciencia</b>
+<div class="resumen">
+Es la base de la física moderna y la ingeniería.<br>
+<a href="https://www.nature.com/subjects/mathematics" target="_blank">Saber más</a>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+function mostrar(id){
+    document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');
+    document.getElementById(id).style.display='block';
+    if(window.MathJax){MathJax.typesetPromise();}
+}
+
+function filtrar(){
+    let t=buscador.value.toLowerCase();
+    document.querySelectorAll('.tema').forEach(b=>{
+        b.style.display=b.textContent.toLowerCase().includes(t)?"block":"none";
+    });
+}
+
+function calcular(){
+    try{resCalc.innerText="Resultado: "+eval(calc.value);}
+    catch{resCalc.innerText="Error en la expresión";}
+}
+
+function toggleResumen(i){
+    let r=document.querySelectorAll('.resumen')[i];
+    r.style.display=r.style.display==="block"?"none":"block";
+}
+
+// Plano cartesiano
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+function dibujar(){
+    ctx.clearRect(0,0,500,500);
+    ctx.strokeStyle="white";
+    ctx.beginPath();
+    ctx.moveTo(250,0); ctx.lineTo(250,500);
+    ctx.moveTo(0,250); ctx.lineTo(500,250);
+    ctx.stroke();
+    let m=parseFloat(document.getElementById("m").value);
+    let b=parseFloat(document.getElementById("b").value);
+    ctx.strokeStyle="yellow";
+    ctx.beginPath();
+    for(let x=-250;x<=250;x++){
+        let y=-(m*x + b*50);
+        ctx.lineTo(250+x,250+y);
+    }
+    ctx.stroke();
+}
+document.getElementById("m").oninput=dibujar;
+document.getElementById("b").oninput=dibujar;
+dibujar();
+
+// Generar ejercicios por tema
+function generarEjercicios(tipo){
+    let num=0, container=null;
+    switch(tipo){
+        case 'suma': num=parseInt(document.getElementById("numSuma").value); container=document.getElementById("ejerciciosSuma"); break;
+        case 'resta': num=parseInt(document.getElementById("numResta").value); container=document.getElementById("ejerciciosResta"); break;
+        case 'multiplicacion': num=parseInt(document.getElementById("numMult").value); container=document.getElementById("ejerciciosMultiplicacion"); break;
+        case 'division': num=parseInt(document.getElementById("numDiv").value); container=document.getElementById("ejerciciosDivision"); break;
+    }
+    container.innerHTML="";
+    for(let i=0;i<num;i++){
+        let a=Math.floor(Math.random()*10)+1;
+        let b=Math.floor(Math.random()*10)+1;
+        if(tipo=='resta' && a<b){[a,b]=[b,a];}
+        if(tipo=='division'){a*=b;}
+        let html=`<p>${i+1}. `;
+        if(tipo=='suma'){html+=`${a} + ${b} = <input type="number" class="resp"> <button onclick="verificar(this,${a+b})">✔️</button>`;}
+        if(tipo=='resta'){html+=`${a} - ${b} = <input type="number" class="resp"> <button onclick="verificar(this,${a-b})">✔️</button>`;}
+        if(tipo=='multiplicacion'){html+=`${a} × ${b} = <input type="number" class="resp"> <button onclick="verificar(this,${a*b})">✔️</button>`;}
+        if(tipo=='division'){html+=`${a} ÷ ${b} = <input type="number" class="resp"> <button onclick="verificar(this,${a/b})">✔️</button>`;}
+        html+="</p>"; container.innerHTML+=html;
+    }
+}
+function verificar(btn,res){
+    let val=btn.previousElementSibling.value;
+    if(parseFloat(val)===res){btn.parentElement.style.color="lightgreen";}
+    else{btn.parentElement.style.color="red";}
+}
+
+// Ejercicios generales
+function generarEjerciciosGenerales(){
+    let tipo=document.getElementById("temaEjercicios").value;
+    let num=parseInt(document.getElementById("numEjercicios").value);
+    let container=document.getElementById("contenedorEjerciciosGenerales");
+    container.innerHTML="";
+    for(let i=0;i<num;i++){
+        let a=Math.floor(Math.random()*10)+1;
+        let b=Math.floor(Math.random()*10)+1;
+        if(tipo=='resta' && a<b){[a,b]=[b,a];}
+        if(tipo=='division'){a*=b;}
+        let html=`<p>${i+1}. `;
+        if(tipo=='suma'){html+=`${a} + ${b} = <input type="number" class="respGen"> <button onclick="verificarGen(this,${a+b})">✔️</button>`;}
+        if(tipo=='resta'){html+=`${a} - ${b} = <input type="number" class="respGen"> <button onclick="verificarGen(this,${a-b})">✔️</button>`;}
+        if(tipo=='multiplicacion'){html+=`${a} × ${b} = <input type="number" class="respGen"> <button onclick="verificarGen(this,${a*b})">✔️</button>`;}
+        if(tipo=='division'){html+=`${a} ÷ ${b} = <input type="number" class="respGen"> <button onclick="verificarGen(this,${a/b})">✔️</button>`;}
+        html+="</p>";
+        container.innerHTML+=html;
+    }
+}
+function verificarGen(btn,res){
+    let val=btn.previousElementSibling.value;
+    if(parseFloat(val)===res){btn.parentElement.style.color="lightgreen";}
+    else{btn.parentElement.style.color="red";}
+}
+
+</script>
+</body>
+</html>
